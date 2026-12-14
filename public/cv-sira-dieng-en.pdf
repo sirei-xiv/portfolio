@@ -1,0 +1,56 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj
+4 0 obj << /Length 1198 >> stream
+BT
+/F1 16 Tf
+50 760 Td
+(Sira Dieng \(alias Marouane SD\) - Resume \(EN\)) Tj
+/F1 10.5 Tf
+0 -24 Td
+(Software & Information Systems Engineer | Full-Stack, NLP & Cloud Infrastructure) Tj
+0 -17 Td
+(Location: Senegal - Alioune Diop University of Bambey \(UADB\)) Tj
+0 -17 Td
+(Email: siradieng9305@gmail.com | LinkedIn: linkedin.com/in/sira-dieng | GitHub: github.com/sirei-xiv) Tj
+0 -17 Td
+() Tj
+0 -17 Td
+(EDUCATION) Tj
+0 -17 Td
+(- Master 1 in Information Systems \(IS\) - UFR SATIC, UADB \(Since Nov. 2026\)) Tj
+0 -17 Td
+(- B.Sc. in Application Development & Administration \(D2A\) - UADB \(July 2026, Valedictorian\)) Tj
+0 -17 Td
+() Tj
+0 -17 Td
+(SELECTED PROJECTS) Tj
+0 -17 Td
+(- Intelligent Academic Repository & Similarity Platform \(FastAPI, React, Celery, MinIO, CamemBERT\)) Tj
+0 -17 Td
+(- OctaForce: Secure AWS Cloud Architecture \(VPC, EC2, iptables NAT, ALB, RDS/KMS, IAM\)) Tj
+0 -17 Td
+(- Planotheque: Linux Administration, systemd, cgroups v2, .deb packaging & GPG APT repo) Tj
+0 -17 Td
+(- Buntu Liggeey & Campus Colobane \(Java 21, JavaFX, MySQL, Supabase, Next.js\)) Tj
+0 -17 Td
+() Tj
+0 -17 Td
+([Placeholder PDF - Replace public/cv-sira-dieng-en.pdf with your final resume]) Tj
+0 -17 Td
+ET
+endstream endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001491 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+1561
+%%EOF
