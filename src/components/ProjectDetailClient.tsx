@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, ExternalLink, Github } from "lucide-react";
 import type { ProjectItem } from "@/data/projects";
 import { useLanguage } from "@/context/LanguageContext";
 import { SkillBadge } from "./SkillBadge";
@@ -130,9 +130,36 @@ export function ProjectDetailClient({
               />
             ))}
           </div>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">
-            {t.projects.privateRepoNote}
-          </p>
+          {project.githubUrl || project.demoUrl ? (
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-md border border-zinc-300 bg-white px-4 py-2 font-mono text-xs font-medium text-zinc-900 transition-colors hover:border-zinc-400 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-600 dark:hover:bg-zinc-800/80"
+                >
+                  <Github className="h-4 w-4" aria-hidden="true" />
+                  <span>{t.projects.sourceCode}</span>
+                </a>
+              )}
+              {project.demoUrl && (
+                <a
+                  href={project.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-md bg-zinc-900 px-4 py-2 font-mono text-xs font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200"
+                >
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                  <span>{t.projects.liveDemo}</span>
+                </a>
+              )}
+            </div>
+          ) : (
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+              {t.projects.privateRepoNote}
+            </p>
+          )}
         </section>
       </div>
 

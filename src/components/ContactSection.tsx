@@ -1,16 +1,24 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import {
   ArrowUpRight,
   Check,
   Copy,
   Download,
   FileText,
+  Github,
+  Linkedin,
   Mail,
 } from "lucide-react";
-import { profile } from "@/data/profile";
+import { profile, type SocialLink } from "@/data/profile";
 import { useLanguage } from "@/context/LanguageContext";
+
+const socialIcons: Record<SocialLink["id"], ReactNode> = {
+  github: <Github className="h-3.5 w-3.5" aria-hidden="true" />,
+  linkedin: <Linkedin className="h-3.5 w-3.5" aria-hidden="true" />,
+  email: <Mail className="h-3.5 w-3.5" aria-hidden="true" />,
+};
 
 export function ContactSection() {
   const { locale, t } = useLanguage();
@@ -170,8 +178,11 @@ export function ContactSection() {
                       rel={social.external ? "noopener noreferrer" : undefined}
                       className="group flex items-center justify-between text-sm transition-colors"
                     >
-                      <span className="font-medium text-zinc-900 dark:text-zinc-100">
-                        {social.label}
+                      <span className="inline-flex items-center gap-2.5 font-medium text-zinc-900 dark:text-zinc-100">
+                        <span className="flex h-7 w-7 items-center justify-center rounded-md border border-zinc-200 bg-zinc-50 text-zinc-500 transition-colors group-hover:border-zinc-300 group-hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400 dark:group-hover:border-zinc-700 dark:group-hover:text-zinc-100">
+                          {socialIcons[social.id]}
+                        </span>
+                        <span>{social.label}</span>
                       </span>
                       <span className="inline-flex items-center gap-1 font-mono text-xs text-zinc-500 group-hover:text-zinc-900 dark:text-zinc-400 dark:group-hover:text-zinc-100">
                         <span>{social.handle}</span>

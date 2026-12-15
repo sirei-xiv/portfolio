@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { ArrowUpRight, CheckCircle2, X } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, ExternalLink, Github, X } from "lucide-react";
 import type { ProjectItem } from "@/data/projects";
 import { useLanguage } from "@/context/LanguageContext";
 import { SkillBadge } from "./SkillBadge";
@@ -141,9 +141,36 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
         {/* Footer */}
         <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-zinc-200/80 pt-5 dark:border-zinc-800/80">
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">
-            {t.projects.privateRepoNote}
-          </p>
+          {project.githubUrl || project.demoUrl ? (
+            <div className="flex flex-wrap items-center gap-2">
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-zinc-50 px-3 py-2 font-mono text-xs font-medium text-zinc-800 transition-colors hover:border-zinc-400 hover:bg-white dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-600"
+                >
+                  <Github className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{t.projects.sourceCode}</span>
+                </a>
+              )}
+              {project.demoUrl && (
+                <a
+                  href={project.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-zinc-50 px-3 py-2 font-mono text-xs font-medium text-zinc-800 transition-colors hover:border-zinc-400 hover:bg-white dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-600"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{t.projects.liveDemo}</span>
+                </a>
+              )}
+            </div>
+          ) : (
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+              {t.projects.privateRepoNote}
+            </p>
+          )}
           <Link
             href={`/projects/${project.slug}`}
             onClick={onClose}
