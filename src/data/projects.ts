@@ -171,8 +171,8 @@ export const projects: ProjectItem[] = [
       en: "This project industrializes the end-to-end deployment, hardened runtime execution, and update delivery of the Planothèque application on Debian/Ubuntu hosts without fragile manual steps. Emphasis was placed on system reproducibility, granular resource quotas, and cryptographic package integrity.",
     },
     architecture: {
-      fr: "L'application est empaquetée au format natif Debian (`.deb`) avec scripts de cycle de vie propres et publiée dans un dépôt APT privé géré par `reprepro` et signé via GPG. En exécution, des unités `systemd` durcies appliquent des restrictions de privilèges et des quotas CPU/RAM via `cgroups v2`, validés par des scripts de benchmarking Bash reproductibles.",
-      en: "The application is packaged as native Debian (`.deb`) artifacts with clean maintainer scripts and published to a private APT repository managed via `reprepro` and signed with GPG keys. At runtime, hardened `systemd` units enforce privilege boundaries and strict CPU/memory limits through `cgroups v2`, verified with repeatable Bash stress-test benchmarks.",
+      fr: "L'application est empaquetée au format natif Debian (.deb) avec scripts de cycle de vie propres et publiée dans un dépôt APT privé géré par reprepro et signé via GPG. En exécution, des unités systemd durcies appliquent des restrictions de privilèges et des quotas CPU/RAM via cgroups v2, validés par des scripts de benchmarking Bash reproductibles.",
+      en: "The application is packaged as native Debian (.deb) artifacts with clean maintainer scripts and published to a private APT repository managed via reprepro and signed with GPG keys. At runtime, hardened systemd units enforce privilege boundaries and strict CPU/memory limits through cgroups v2, verified with repeatable Bash stress-test benchmarks.",
     },
     highlights: {
       fr: [

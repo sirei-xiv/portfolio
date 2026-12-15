@@ -11,7 +11,6 @@ export function Hero() {
 
   return (
     <section
-      id="top"
       className="relative overflow-hidden border-b border-zinc-200/80 dark:border-zinc-800/80"
     >
       {/* Subtle architectural grid background */}
