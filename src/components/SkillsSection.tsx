@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Code2, Database, Server } from "lucide-react";
 import { profile, type SkillGroup } from "@/data/profile";
 import { useLanguage } from "@/context/LanguageContext";
+import { SkillBadge } from "./SkillBadge";
 
 const pillarIcons: Record<SkillGroup["id"], ReactNode> = {
   fullstack: <Code2 className="h-4 w-4" aria-hidden="true" />,
@@ -62,12 +63,7 @@ export function SkillsSection() {
 
               <div className="mt-6 flex flex-wrap gap-2">
                 {group.items.map((skill) => (
-                  <span
-                    key={skill}
-                    className="rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1 font-mono text-xs text-zinc-800 transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-950/70 dark:text-zinc-200 dark:hover:border-zinc-600"
-                  >
-                    {skill}
-                  </span>
+                  <SkillBadge key={skill} label={skill} variant="skill" />
                 ))}
               </div>
             </div>
@@ -81,12 +77,7 @@ export function SkillsSection() {
           </span>
           <div className="flex flex-wrap items-center gap-2">
             {profile.exploring.map((item) => (
-              <span
-                key={item}
-                className="rounded border border-zinc-200 bg-white px-2.5 py-0.5 font-mono text-xs text-zinc-700 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300"
-              >
-                {item}
-              </span>
+              <SkillBadge key={item} label={item} variant="exploring" />
             ))}
           </div>
         </div>

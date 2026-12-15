@@ -6,6 +6,7 @@ import { ArrowUpRight, Layers } from "lucide-react";
 import { projects, type ProjectItem } from "@/data/projects";
 import { useLanguage } from "@/context/LanguageContext";
 import { ProjectModal } from "./ProjectModal";
+import { SkillBadge } from "./SkillBadge";
 
 export function ProjectsSection() {
   const { locale, t } = useLanguage();
@@ -92,12 +93,11 @@ export function ProjectsSection() {
               <div className="mt-6 space-y-5">
                 <div className="flex flex-wrap gap-1.5">
                   {project.stack.slice(0, 7).map((tech) => (
-                    <span
+                    <SkillBadge
                       key={tech}
-                      className="rounded border border-zinc-200/90 bg-zinc-50 px-2 py-0.5 font-mono text-[11px] text-zinc-700 dark:border-zinc-800 dark:bg-zinc-950/70 dark:text-zinc-300"
-                    >
-                      {tech}
-                    </span>
+                      label={tech}
+                      variant="project-card"
+                    />
                   ))}
                   {project.stack.length > 7 && (
                     <span className="rounded border border-zinc-200/90 bg-zinc-50 px-2 py-0.5 font-mono text-[11px] text-zinc-500 dark:border-zinc-800 dark:bg-zinc-950/70 dark:text-zinc-400">

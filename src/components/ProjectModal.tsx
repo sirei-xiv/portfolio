@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight, CheckCircle2, X } from "lucide-react";
 import type { ProjectItem } from "@/data/projects";
 import { useLanguage } from "@/context/LanguageContext";
+import { SkillBadge } from "./SkillBadge";
 
 interface ProjectModalProps {
   project: ProjectItem | null;
@@ -128,12 +129,11 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </h4>
             <div className="mt-3 flex flex-wrap gap-2">
               {project.stack.map((tech) => (
-                <span
+                <SkillBadge
                   key={tech}
-                  className="rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1 font-mono text-xs text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
-                >
-                  {tech}
-                </span>
+                  label={tech}
+                  variant="project-modal"
+                />
               ))}
             </div>
           </div>

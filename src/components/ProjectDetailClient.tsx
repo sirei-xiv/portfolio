@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 import type { ProjectItem } from "@/data/projects";
 import { useLanguage } from "@/context/LanguageContext";
+import { SkillBadge } from "./SkillBadge";
 
 interface ProjectDetailClientProps {
   project: ProjectItem;
@@ -122,12 +123,11 @@ export function ProjectDetailClient({
           </h2>
           <div className="flex flex-wrap gap-2">
             {project.stack.map((tech) => (
-              <span
+              <SkillBadge
                 key={tech}
-                className="rounded-md border border-zinc-200 bg-white px-3 py-1.5 font-mono text-xs text-zinc-800 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
-              >
-                {tech}
-              </span>
+                label={tech}
+                variant="project-detail"
+              />
             ))}
           </div>
           <p className="text-xs text-zinc-500 dark:text-zinc-400">
