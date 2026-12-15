@@ -44,6 +44,7 @@ export const en: Dictionary = {
     backToProjects: "Back to projects",
     overviewHeading: "Context & Objectives",
     architectureHeading: "Architecture & Technical Decisions",
+    architectureDiagramLabel: "Architecture Blueprint",
     highlightsHeading: "Key Engineering Highlights",
     stackHeading: "Technology Stack",
     contextLabel: "Context",

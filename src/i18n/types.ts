@@ -46,6 +46,7 @@ export interface Dictionary {
     backToProjects: string;
     overviewHeading: string;
     architectureHeading: string;
+    architectureDiagramLabel: string;
     highlightsHeading: string;
     stackHeading: string;
     contextLabel: string;

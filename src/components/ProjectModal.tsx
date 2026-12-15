@@ -6,6 +6,7 @@ import { ArrowUpRight, CheckCircle2, ExternalLink, Github, X } from "lucide-reac
 import type { ProjectItem } from "@/data/projects";
 import { useLanguage } from "@/context/LanguageContext";
 import { SkillBadge } from "./SkillBadge";
+import { ProjectArchitectureDiagram } from "./ProjectArchitectureDiagram";
 
 interface ProjectModalProps {
   project: ProjectItem | null;
@@ -47,7 +48,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
       onClick={onClose}
     >
       <div
-        className="relative max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-zinc-200 bg-white p-6 shadow-2xl sm:p-8 dark:border-zinc-800 dark:bg-zinc-950"
+        className="relative max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-xl border border-zinc-200 bg-white p-6 shadow-2xl sm:p-8 dark:border-zinc-800 dark:bg-zinc-950"
         onClick={(event) => event.stopPropagation()}
       >
         {/* Header */}
@@ -94,13 +95,16 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </p>
           </div>
 
-          <div>
-            <h4 className="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-              {t.projects.architectureHeading}
-            </h4>
-            <p className="mt-2 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
-              {project.architecture[locale]}
-            </p>
+          <div className="space-y-4">
+            <div>
+              <h4 className="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                {t.projects.architectureHeading}
+              </h4>
+              <p className="mt-2 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
+                {project.architecture[locale]}
+              </p>
+            </div>
+            <ProjectArchitectureDiagram slug={project.slug} compact />
           </div>
 
           <div>

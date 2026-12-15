@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2, ExternalLink, Github } from "lucid
 import type { ProjectItem } from "@/data/projects";
 import { useLanguage } from "@/context/LanguageContext";
 import { SkillBadge } from "./SkillBadge";
+import { ProjectArchitectureDiagram } from "./ProjectArchitectureDiagram";
 
 interface ProjectDetailClientProps {
   project: ProjectItem;
@@ -88,13 +89,16 @@ export function ProjectDetailClient({
           </p>
         </section>
 
-        <section className="space-y-3">
+        <section className="space-y-4">
           <h2 className="font-mono text-xs uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
             {t.projects.architectureHeading}
           </h2>
           <p className="text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
             {project.architecture[locale]}
           </p>
+          <div className="pt-1">
+            <ProjectArchitectureDiagram slug={project.slug} />
+          </div>
         </section>
 
         <section className="space-y-4">
