@@ -53,3 +53,12 @@
       transparent 1px
     );
 }
+
+/* Monochrome skill icons reveal their brand accent on hover */
+.skill-badge:hover .skill-icon {
+  color: var(--skill-light);
+}
+
+.dark .skill-badge:hover .skill-icon {
+  color: var(--skill-dark);
+}
