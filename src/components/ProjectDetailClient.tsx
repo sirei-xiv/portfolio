@@ -1,9 +1,12 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, CheckCircle2, ExternalLink, Github } from "lucide-react";
+import { profile } from "@/data/profile";
 import type { ProjectItem } from "@/data/projects";
 import { useLanguage } from "@/context/LanguageContext";
+import { getTechKey, resolveTechLabel } from "@/i18n";
 import { SkillBadge } from "./SkillBadge";
 import { ProjectArchitectureDiagram } from "./ProjectArchitectureDiagram";
 
@@ -17,6 +20,10 @@ export function ProjectDetailClient({
   nextProject,
 }: ProjectDetailClientProps) {
   const { locale, t } = useLanguage();
+
+  useEffect(() => {
+    document.title = `${project.shortTitle[locale]} | ${profile.fullName}`;
+  }, [locale, project.shortTitle]);
 
   return (
     <article className="mx-auto max-w-4xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
@@ -128,8 +135,8 @@ export function ProjectDetailClient({
           <div className="flex flex-wrap gap-2">
             {project.stack.map((tech) => (
               <SkillBadge
-                key={tech}
-                label={tech}
+                key={getTechKey(tech)}
+                label={resolveTechLabel(tech, locale)}
                 variant="project-detail"
               />
             ))}

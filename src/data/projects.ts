@@ -1,4 +1,4 @@
-import type { LocalizedList, LocalizedText } from "@/i18n/types";
+import type { LocalizedList, LocalizedText, TechLabel } from "@/i18n/types";
 
 export type ProjectCategoryKey = "nlp-fullstack" | "cloud-aws" | "linux-systems" | "business-apps";
 
@@ -15,7 +15,7 @@ export interface ProjectItem {
   overview: LocalizedText;
   architecture: LocalizedText;
   highlights: LocalizedList;
-  stack: string[];
+  stack: TechLabel[];
   githubUrl?: string;
   demoUrl?: string;
 }
@@ -131,7 +131,7 @@ export const projects: ProjectItem[] = [
     },
     stack: [
       "AWS VPC",
-      "Subnets Publics/Privés",
+      { fr: "Subnets Publics/Privés", en: "Public/Private Subnets" },
       "EC2",
       "iptables NAT Instance",
       "ALB",

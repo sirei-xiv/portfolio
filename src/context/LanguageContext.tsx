@@ -9,6 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { usePathname } from "next/navigation";
 import {
   DEFAULT_LOCALE,
   getDictionary,
@@ -31,6 +32,7 @@ const LanguageContext = createContext<LanguageContextValue | undefined>(
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>(DEFAULT_LOCALE);
+  const pathname = usePathname();
 
   useEffect(() => {
     try {
@@ -51,6 +53,13 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       document.documentElement.lang = DEFAULT_LOCALE;
     }
   }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+    if (pathname === "/") {
+      document.title = getDictionary(locale).meta.title;
+    }
+  }, [locale, pathname]);
 
   const setLocale = useCallback((next: Locale) => {
     setLocaleState(next);

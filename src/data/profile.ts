@@ -1,10 +1,10 @@
-import type { LocalizedList, LocalizedText } from "@/i18n/types";
+import type { LocalizedList, LocalizedText, TechLabel } from "@/i18n/types";
 
 export interface SkillGroup {
   id: "fullstack" | "data-ai" | "systems-cloud";
   title: LocalizedText;
   description: LocalizedText;
-  items: string[];
+  items: TechLabel[];
 }
 
 export interface EducationEntry {
@@ -174,7 +174,7 @@ export const profile: ProfileData = {
         "CamemBERT",
         "spaCy",
         "TF-IDF",
-        "Modélisation Merise",
+        { fr: "Modélisation Merise", en: "Merise Modeling" },
         "UML",
       ],
     },
@@ -198,7 +198,7 @@ export const profile: ProfileData = {
         "AWS ALB",
         "systemd",
         "cgroups v2",
-        "Cisco / Réseaux",
+        { fr: "Cisco / Réseaux", en: "Cisco / Networking" },
         "Bash",
         "Git",
       ],

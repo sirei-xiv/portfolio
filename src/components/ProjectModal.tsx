@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight, CheckCircle2, ExternalLink, Github, X } from "lucide-react";
 import type { ProjectItem } from "@/data/projects";
 import { useLanguage } from "@/context/LanguageContext";
+import { getTechKey, resolveTechLabel } from "@/i18n";
 import { SkillBadge } from "./SkillBadge";
 import { ProjectArchitectureDiagram } from "./ProjectArchitectureDiagram";
 
@@ -134,8 +135,8 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             <div className="mt-3 flex flex-wrap gap-2">
               {project.stack.map((tech) => (
                 <SkillBadge
-                  key={tech}
-                  label={tech}
+                  key={getTechKey(tech)}
+                  label={resolveTechLabel(tech, locale)}
                   variant="project-modal"
                 />
               ))}

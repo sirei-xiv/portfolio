@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Code2, Database, Server } from "lucide-react";
 import { profile, type SkillGroup } from "@/data/profile";
 import { useLanguage } from "@/context/LanguageContext";
+import { getTechKey, resolveTechLabel } from "@/i18n";
 import { SkillBadge } from "./SkillBadge";
 
 const pillarIcons: Record<SkillGroup["id"], ReactNode> = {
@@ -63,7 +64,11 @@ export function SkillsSection() {
 
               <div className="mt-6 flex flex-wrap gap-2">
                 {group.items.map((skill) => (
-                  <SkillBadge key={skill} label={skill} variant="skill" />
+                  <SkillBadge
+                    key={getTechKey(skill)}
+                    label={resolveTechLabel(skill, locale)}
+                    variant="skill"
+                  />
                 ))}
               </div>
             </div>

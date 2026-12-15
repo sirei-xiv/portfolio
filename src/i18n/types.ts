@@ -4,6 +4,8 @@ export type LocalizedText = Record<Locale, string>;
 
 export type LocalizedList = Record<Locale, string[]>;
 
+export type TechLabel = string | LocalizedText;
+
 export interface Dictionary {
   meta: {
     title: string;

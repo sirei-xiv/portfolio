@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight, Layers } from "lucide-react";
 import { projects, type ProjectItem } from "@/data/projects";
 import { useLanguage } from "@/context/LanguageContext";
+import { getTechKey, resolveTechLabel } from "@/i18n";
 import { ProjectModal } from "./ProjectModal";
 import { SkillBadge } from "./SkillBadge";
 
@@ -94,8 +95,8 @@ export function ProjectsSection() {
                 <div className="flex flex-wrap gap-1.5">
                   {project.stack.slice(0, 7).map((tech) => (
                     <SkillBadge
-                      key={tech}
-                      label={tech}
+                      key={getTechKey(tech)}
+                      label={resolveTechLabel(tech, locale)}
                       variant="project-card"
                     />
                   ))}

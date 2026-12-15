@@ -1,11 +1,17 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { profile } from "@/data/profile";
 import { useLanguage } from "@/context/LanguageContext";
 
 export function NotFoundClient() {
   const { t } = useLanguage();
+
+  useEffect(() => {
+    document.title = `${t.notFound.title} | ${profile.fullName}`;
+  }, [t.notFound.title]);
 
   return (
     <section className="mx-auto flex min-h-[60vh] max-w-2xl flex-col items-start justify-center px-4 py-20 sm:px-6">
