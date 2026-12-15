@@ -19,9 +19,9 @@ export function Hero() {
         className="bg-engineering-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,#000_40%,transparent_100%)]"
       />
 
-      <div className="relative mx-auto max-w-5xl px-4 pb-20 pt-16 sm:px-6 sm:pb-24 sm:pt-24 lg:px-8">
+      <div className="relative mx-auto max-w-5xl px-4 pb-14 pt-12 sm:px-6 sm:pb-16 sm:pt-16 lg:px-8">
         {/* Status & Location Row */}
-        <div className="mb-8 flex flex-wrap items-center gap-3">
+        <div className="mb-6 flex flex-wrap items-center gap-3">
           <span className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs font-medium text-zinc-700 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
@@ -37,7 +37,7 @@ export function Hero() {
         </div>
 
         {/* Name & Title */}
-        <div className="max-w-3xl space-y-5">
+        <div className="max-w-3xl space-y-4">
           <div className="space-y-2">
             <p className="font-mono text-xs uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
               {t.hero.greeting}
@@ -66,7 +66,7 @@ export function Hero() {
         </div>
 
         {/* Primary Actions */}
-        <div className="mt-9 flex flex-wrap items-center gap-3">
+        <div className="mt-7 flex flex-wrap items-center gap-3">
           <Link
             href="#projects"
             className="inline-flex items-center gap-2 rounded-md bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200"
@@ -93,7 +93,7 @@ export function Hero() {
         </div>
 
         {/* Minimalist Technical Metadata Strip */}
-        <div className="mt-14 grid grid-cols-1 gap-8 border-t border-zinc-200/80 pt-8 sm:grid-cols-2 lg:grid-cols-3 dark:border-zinc-800/80">
+        <div className="mt-10 grid grid-cols-1 gap-7 border-t border-zinc-200/80 pt-6 sm:grid-cols-2 lg:grid-cols-3 dark:border-zinc-800/80">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500 dark:text-zinc-500">
               {t.hero.focusLabel}
