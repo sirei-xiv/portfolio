@@ -7,7 +7,11 @@ import { Providers } from "@/components/Providers";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://sira-dieng.vercel.app";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Sira Dieng — Ingénieur Logiciel & Systèmes d'Information",
     template: "%s | Sira Dieng",
@@ -28,6 +32,25 @@ export const metadata: Metadata = {
     "FastAPI",
   ],
   authors: [{ name: "Sira Dieng" }],
+  openGraph: {
+    type: "website",
+    locale: "fr_FR",
+    alternateLocale: ["en_US"],
+    siteName: "Sira Dieng — Portfolio",
+    title: "Sira Dieng — Ingénieur Logiciel & Systèmes d'Information",
+    description:
+      "Full-Stack, NLP, administration Linux & architectures Cloud AWS. Master 1 SI & major de promotion Licence D2A à l'UADB.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Sira Dieng — Ingénieur Logiciel & Systèmes d'Information",
+    description:
+      "Full-Stack, NLP, administration Linux & architectures Cloud AWS.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 const themeInitScript = `
@@ -52,7 +75,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="flex min-h-screen flex-col font-sans antialiased">
+      <body id="top" className="flex min-h-screen flex-col font-sans antialiased">
         <Providers>
           <Navbar />
           <main className="flex-1">{children}</main>
